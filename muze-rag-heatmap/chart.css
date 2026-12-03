@@ -1,0 +1,56 @@
+html, body { height: 100%; margin: 0; }
+#chart-root {
+  --s: 1;
+  height: 100%; width: 100%; box-sizing: border-box;
+  padding: calc(14px * var(--s)) calc(16px * var(--s));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e2748;
+}
+.rag { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+
+/* grid: label column + one track per measure (+ total) */
+.rag-grid {
+  flex: 1 1 0; min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(calc(84px * var(--s)), 1.35fr) repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--rows), minmax(calc(26px * var(--s)), 1fr));
+  gap: calc(4px * var(--s));
+}
+
+/* column headers */
+.rag-h {
+  display: flex; align-items: center; justify-content: flex-end; gap: calc(7px * var(--s));
+  padding: 0 calc(10px * var(--s)) calc(8px * var(--s));
+  font-size: calc(11px * var(--s)); font-weight: 600; letter-spacing: .02em;
+  color: #5b6680; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rag-h .dot { width: calc(9px * var(--s)); height: calc(9px * var(--s)); border-radius: 50%; flex: none; }
+.rag-h.total { color: #1e2748; }
+.rag-h.corner { justify-content: flex-start; text-transform: uppercase; font-size: calc(10px * var(--s)); color: #8a93a8; }
+
+/* row labels */
+.rag-l {
+  display: flex; align-items: center;
+  padding: 0 calc(8px * var(--s));
+  font-size: calc(12.5px * var(--s)); font-weight: 600; color: #1e2748;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* value cells */
+.rag-c {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 calc(10px * var(--s));
+  border-radius: calc(7px * var(--s));
+  font-size: calc(12.5px * var(--s)); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.rag-c.zero { color: #b6bdcc; font-weight: 400; background: #f5f6f9; }
+.rag-c.total { background: transparent; color: #1e2748; font-weight: 700; }
+.rag-c:not(.zero):not(.total):hover { transform: scale(1.03); box-shadow: 0 2px 8px rgba(20,30,60,.18); position: relative; z-index: 1; }
+
+/* subtle row hover via data-row attribute */
+.rag-l:hover { color: #000; }
+
+.rag-note { font-size: calc(10px * var(--s)); color: #8a93a8; padding-top: calc(8px * var(--s)); text-align: right; }
+.kpi-error { padding: 20px; color: #d64545; font: 14px sans-serif; line-height: 1.6; }
